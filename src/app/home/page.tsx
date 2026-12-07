@@ -13,6 +13,7 @@ import { updateMyCohortAction, updateMyRankAction } from "./actions";
 import { effectiveSquad } from "@/lib/squads";
 import { Card, Notice } from "@/components/ui";
 import { Chip } from "@/components/chip";
+import { VoteNotice } from "@/components/vote-notice";
 import { OfficerHome } from "./officer-home";
 import { CountdownCard } from "@/components/countdown-card";
 import { addDays, formatShort, kstMoment, todayKST } from "@/lib/kst";
@@ -131,7 +132,7 @@ export default async function HomePage({ searchParams }: PageProps<"/home">) {
               sub: `${formatShort(win.openDate)} 00:00 시작 · ${cover}`,
             };
   } else {
-    // 다음 달 1일 00:00 에 다음 투표가 열림 (매월 1일 ~ 처음 돌아오는 금요일 21:00)
+    // 다음 달 1일 00:00 에 다음 투표가 열림 (매월 1일 ~ 10일 21:00)
     const [ty, tm] = todayKST().split("-").map(Number);
     const nextFirst = tm === 12 ? `${ty + 1}-01-01` : `${ty}-${String(tm + 1).padStart(2, "0")}-01`;
     countdown = {
@@ -376,6 +377,9 @@ export default async function HomePage({ searchParams }: PageProps<"/home">) {
           <Notice kind="error">{error}</Notice>
         </div>
       )}
+
+      {/* 투표 기간(매월 1일 ~ 10일 21:00) 공지 — 기간이 아니면 아무것도 안 보임 */}
+      <VoteNotice />
 
       {/* 관리자: 투표가 마감됐는데 아직 차출하지 않은 날 → 차출하기 안내 (추첨은 자동으로 하지 않음) */}
       {me.is_admin && pendingLegacy.length > 0 && (
