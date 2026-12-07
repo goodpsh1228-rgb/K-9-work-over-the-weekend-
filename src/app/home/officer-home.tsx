@@ -117,7 +117,7 @@ export async function OfficerHome({ me, msg, error }: { me: Member; msg: string 
       </div>
 
       {/* ③ 주말출근 투표 현황 + 출근 인원 변경(날짜 → 명단 수정) */}
-      <h2 className="mt-8 mb-2 text-[26px] leading-[1.14] font-display font-black tracking-[-0.02em]">주말출근 현황</h2>
+      <h2 className="mt-8 mb-2 text-[22px] leading-[31px] font-display font-black tracking-[-0.02em]">주말출근 현황</h2>
       <p className="mb-3 text-xs text-muted">날짜를 누르면 희망 현황을 보고, 차출이 끝난 날은 [명단 수정]으로 출근 인원을 바꿀 수 있습니다.</p>
       {months.length === 0 && <p className="text-sm text-muted">표시할 근무일이 없습니다.</p>}
       <div className="space-y-5">

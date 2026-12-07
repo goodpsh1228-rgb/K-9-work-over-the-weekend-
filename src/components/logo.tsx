@@ -5,7 +5,7 @@
 //   같은 모양을 public 이 아닌 src/app/icon.svg 에도 한 벌 둡니다(브라우저 탭 아이콘).
 // ─────────────────────────────────────────────────────────────
 export function Logo({ size = 24, tone = "blue" }: { size?: number; tone?: "blue" | "white" }) {
-  const shield = tone === "blue" ? "#0066cc" : "#ffffff";
+  const shield = tone === "blue" ? "#3182f6" : "#ffffff"; // 토스 파랑
   const paw = tone === "blue" ? "#ffffff" : "#000000";
   return (
     <svg width={size} height={size} viewBox="0 0 96 96" aria-hidden="true" className="shrink-0">

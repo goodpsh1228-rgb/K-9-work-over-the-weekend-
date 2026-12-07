@@ -294,7 +294,7 @@ export default async function HomePage({ searchParams }: PageProps<"/home">) {
   const voteBlock = (
     <>
       {/* ───── 1순위 ③ 주말출근 투표 ───── */}
-      <h2 className="mt-8 mb-2 text-[26px] leading-[1.14] font-display font-black tracking-[-0.02em]">주말출근 투표</h2>
+      <h2 className="mt-8 mb-2 text-[22px] leading-[31px] font-display font-black tracking-[-0.02em]">주말출근 투표</h2>
       <CountdownCard compact title={countdown.title} target={countdown.target.toISOString()} sub={countdown.sub} />
       {days.length === 0 ? (
         <p className="text-sm text-muted">

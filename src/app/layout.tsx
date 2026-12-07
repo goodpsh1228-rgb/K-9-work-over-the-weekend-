@@ -37,7 +37,7 @@ export const metadata: Metadata = {
 export const viewport: Viewport = {
   width: "device-width",
   initialScale: 1,
-  themeColor: "#000000", // 안드로이드 주소창·앱 상단 색 (검정 바와 맞춤)
+  themeColor: "#ffffff", // 안드로이드 주소창·앱 상단 색 (흰 상단 바와 맞춤)
 };
 
 export default async function RootLayout({ children }: LayoutProps<"/">) {
