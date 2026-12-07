@@ -7,6 +7,7 @@ import Link from "next/link";
 import { logoutAction } from "@/app/auth-actions";
 import { Card, Notice, Page } from "@/components/ui";
 import { Chip } from "@/components/chip";
+import { VoteNotice } from "@/components/vote-notice";
 import { getDutyDays, homeRange } from "@/lib/duty-days-server";
 import { getDayBoard } from "@/lib/day-board";
 import { votingStatus } from "@/lib/voting";
@@ -57,6 +58,9 @@ export async function OfficerHome({ me, msg, error }: { me: Member; msg: string 
         {msg && <div className="mt-3"><Notice kind="success">{msg}</Notice></div>}
         {error && <div className="mt-3"><Notice kind="error">{error}</Notice></div>}
       </div>
+
+      {/* 투표 기간(매월 1일 ~ 10일 21:00) 공지 */}
+      <VoteNotice officer />
 
       {/* ① 맨 위: 라인업 · 반별 휴가 TO (간부가 가장 자주 보는 것) */}
       <div className="mt-4 space-y-2">

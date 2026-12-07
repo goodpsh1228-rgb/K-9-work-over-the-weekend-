@@ -186,7 +186,7 @@ export default async function DayPage({ params, searchParams }: PageProps<"/day/
         <p className="mt-1 text-xs text-zinc-500">
           {VOTING_OVERRIDES[date]
             ? `이 날은 이번에만 ${formatShort(win.openDate)}부터 ${formatShort(win.closeDate)} 21:00까지 투표합니다.`
-            : `매달 1일부터 처음 돌아오는 금요일 21:00까지, 다음 달 근무일 전체를 미리 투표합니다. (${formatShort(win.coverFrom)} ~ ${formatShort(win.coverTo)} 근무일)`}
+            : `매달 1일부터 10일 21:00까지, 다음 달 근무일 전체를 미리 투표합니다. (${formatShort(win.coverFrom)} ~ ${formatShort(win.coverTo)} 근무일)`}
         </p>
         {me.is_officer ? (
           <p className="mt-2 text-sm text-muted">간부 계정은 주말출근 투표·차출 대상이 아닙니다. 아래 희망 현황을 확인하고, 차출 후에는 [명단 수정]으로 출근 인원을 바꿀 수 있습니다.</p>

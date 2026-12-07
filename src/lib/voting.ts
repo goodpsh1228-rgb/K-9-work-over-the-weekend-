@@ -1,22 +1,22 @@
 // ─────────────────────────────────────────────────────────────
-// 월 투표 일정 계산 (순수 계산) — 2026-11-23 순번제 전환
+// 월 투표 일정 계산 (순수 계산) — 2026-11-23 순번제 전환, 2026-12-07 마감일 10일로 고정
 //
 // 투표는 매달 한 번, 다음 달 한 달치를 미리 받습니다. (한국 시간 기준)
 //   · 열림 : 매월 1일 00:00
-//   · 마감 : 1일 뒤 처음 돌아오는 금요일 21:00
-//            (1일이 금요일이면 그날이 아니라 다음 주 금요일)
+//   · 마감 : 같은 달 10일 21:00 (요일과 상관없이 고정)
 //   · 대상 : 다음 달의 모든 근무일
-//   예) 2026-12 근무일 → 11/1(일) 00:00 ~ 11/6(금) 21:00
-//       2027-02 근무일 → 2027-01-01(금) 00:00 ~ 2027-01-08(금) 21:00
+//   예) 2027-01 근무일 → 2026-12-01(화) 00:00 ~ 12-10(목) 21:00
+//       2027-02 근무일 → 2027-01-01(금) 00:00 ~ 01-10(일) 21:00
 //   → 계급과 상관없이 모두 같은 시각에 열립니다.
+//   투표 기간(1일~10일 21:00)에는 홈 화면 맨 위에 투표 안내 공지가 뜹니다 (monthlyVoteNotice).
 // ─────────────────────────────────────────────────────────────
-import { addDays, dateRange, kstMoment, mondayOf, weekday } from "./kst";
+import { addDays, dateRange, kstMoment, mondayOf, todayKST } from "./kst";
 
 export type Rank = "이병" | "일병" | "상병" | "병장";
 export const RANKS: Rank[] = ["이병", "일병", "상병", "병장"];
 export const SENIOR_RANKS: Rank[] = ["상병", "병장"];
 export const CLOSE_HOUR = 21;
-const FRIDAY = 5;
+export const VOTE_CLOSE_DAY = 10; // 월 투표 마감일 (매월 10일 21:00)
 
 // 근무일이 속한 달의 "앞 달 1일" = 그 근무일을 투표하는 달 ('YYYY-MM-01')
 export function voteMonthStart(dutyDate: string): string {
@@ -26,10 +26,9 @@ export function voteMonthStart(dutyDate: string): string {
   return `${py}-${String(pm).padStart(2, "0")}-01`;
 }
 
-// 1일 뒤 처음 돌아오는 금요일 (1일이 금요일이면 7일 뒤)
-export function firstFridayAfter(firstOfMonth: string): string {
-  const delta = (FRIDAY - weekday(firstOfMonth) + 7) % 7 || 7;
-  return addDays(firstOfMonth, delta);
+// 월 투표 마감일: 투표가 시작되는 달 1일('YYYY-MM-01') → 같은 달 10일 ('YYYY-MM-10')
+export function voteCloseDate(firstOfMonth: string): string {
+  return `${firstOfMonth.slice(0, 7)}-${String(VOTE_CLOSE_DAY).padStart(2, "0")}`;
 }
 
 // 그 근무일이 속한 달의 첫날과 마지막날 (대상 근무일 범위 표시용)
@@ -73,7 +72,7 @@ export function votingWindow(dutyDate: string, _fridayIsDuty: boolean = false) {
   const ov = VOTING_OVERRIDES[dutyDate];
   const start = voteMonthStart(dutyDate);
   const openDate = ov ? ov.seniorFrom : start;
-  const closeDate = ov ? ov.closeDate : firstFridayAfter(start);
+  const closeDate = ov ? ov.closeDate : voteCloseDate(start); // 매월 10일 (특정 근무일 예외는 VOTING_OVERRIDES)
   const cover = monthRange(dutyDate);
   return {
     monday: start, // (예전 이름 유지) 투표가 시작되는 달의 1일
@@ -112,3 +111,25 @@ export const STATUS_LABEL: Record<VotingStatus, string> = {
   open: "투표 중",
   closed: "마감",
 };
+
+// ─────────────────────────────────────────────────────────────
+// 투표 기간 공지 (홈 화면 맨 위에 띄움)
+//   지금이 "다음 달 근무일" 투표 기간(매월 1일 00:00 ~ 10일 21:00)이면 공지 내용을, 아니면 null 을 돌려줍니다.
+//   다음 달 1일의 투표 일정(VOTING_OVERRIDES 예외 포함)을 그대로 따릅니다.
+// ─────────────────────────────────────────────────────────────
+export type VoteNotice = {
+  targetMonth: string; // 'YYYY-MM' 투표 대상 달
+  openDate: string; // 투표 시작일
+  closeDate: string; // 투표 마감일
+  closesAt: Date;
+  daysLeft: number; // 마감일까지 남은 날 수 (0 = 오늘 마감)
+};
+
+export function monthlyVoteNotice(now: Date = new Date()): VoteNotice | null {
+  const today = todayKST(now);
+  const [y, m] = today.split("-").map(Number);
+  const targetMonth = m === 12 ? `${y + 1}-01` : `${y}-${String(m + 1).padStart(2, "0")}`;
+  const w = votingWindow(`${targetMonth}-01`);
+  if (now < w.seniorOpensAt || now >= w.closesAt) return null;
+  return { targetMonth, openDate: w.openDate, closeDate: w.closeDate, closesAt: w.closesAt, daysLeft: dateRange(today, w.closeDate).length - 1 };
+}
