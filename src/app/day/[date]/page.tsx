@@ -289,7 +289,7 @@ export default async function DayPage({ params, searchParams }: PageProps<"/day/
       )}
 
       {/* 3) 자리별 희망 현황 */}
-      <h2 className="mt-10 mb-3 text-[28px] leading-[1.14] font-semibold tracking-[-0.02em]">희망 현황</h2>
+      <h2 className="mt-10 mb-3 text-[22px] leading-[31px] font-semibold tracking-[-0.02em]">희망 현황</h2>
       <PostTable title="진료실 (진료반)" posts={clinicPosts} />
       <div className="h-3" />
       <PostTable title="일반" posts={generalPosts} />

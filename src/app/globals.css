@@ -2,22 +2,24 @@
 @import "tailwindcss";
 
 /* ─────────────────────────────────────────────────────────────
-   디자인 기준: Apple 디자인 시스템 (docs/DESIGN-apple.md)
-   - 파란색 하나(Action Blue #0066cc)만 "누르는 것"의 색. 두 번째 강조색은 쓰지 않음
-   - 페이지 바탕은 연한 회백색(parchment #f5f5f7), 카드는 흰색 + 가는 테두리(그림자 없음)
-   - 어두운 면(tile)은 #272729 한 가지 단색 (그라데이션 없음)
-   - 글꼴은 기기 기본(SF Pro) → 없으면 Inter. 제목은 살짝 좁은 자간
+   디자인 기준: 토스 디자인 시스템 TDS Mobile (docs/DESIGN-toss.md)
+   값은 토스 공식 패키지 @toss/tds-colors 0.1.0 · @toss/tds-mobile 2.5.1 에서 그대로 가져왔습니다.
+   - 대표색은 토스 파랑 blue500 #3182f6 하나 ("누르는 것"의 색)
+   - 페이지 바탕은 greyBackground #f2f4f6, 카드는 흰색 (테두리는 hairline #e5e8eb, 그림자 없음)
+   - 글자색은 grey900 #191f28, 흐린 글자는 grey600 #6b7684
+   - 글자 크기 단계: t1 30 · t2 26 · t3 22 · t4 20 · t5 17(본문) · t6 15 · t7 13 (px)
+   - 버튼 모서리: 큰 버튼 14~16px (알약 모양 대신), 제목은 굵게(700)
    아래 값만 바꾸면 사이트 전체 색이 바뀝니다.
    ───────────────────────────────────────────────────────────── */
 :root {
-  --background: #f5f5f7; /* parchment: 페이지 바탕 */
-  --foreground: #1d1d1f; /* ink: 모든 글자 */
-  --card: #ffffff; /* 카드·입력칸 */
-  --tile: #272729; /* 어두운 면 (남은 시간·진행률 카드) */
-  --hairline: #e0e0e0; /* 1px 가는 테두리 */
-  --muted: #7a7a7a; /* 흐린 글자 */
-  --link: #0066cc; /* 파란 글자 링크 */
-  --input: #ffffff;
+  --background: #f2f4f6; /* greyBackground: 페이지 바탕 */
+  --foreground: #191f28; /* grey900: 모든 글자 */
+  --card: #ffffff; /* 카드 */
+  --tile: #333d4b; /* grey800: 어두운 면 (남은 시간·진행률 카드) */
+  --hairline: #e5e8eb; /* hairlineBorder: 1px 가는 테두리·구분선 */
+  --muted: #6b7684; /* grey600: 흐린 글자 */
+  --link: #3182f6; /* blue500: 파란 글자 링크 */
+  --input: #f2f4f6; /* grey100: 입력칸 바탕 (토스 입력칸은 회색으로 채움) */
 }
 
 @theme inline {
@@ -29,40 +31,94 @@
   --color-muted: var(--muted);
   --color-link: var(--link);
   --color-input: var(--input);
-  /* Action Blue 단계 (600 = #0066cc 기본, 500 = 키보드 포커스 #0071e3) */
-  --color-blue-50: #f2f8ff;
-  --color-blue-100: #e3f0ff;
-  --color-blue-200: #c2dcff;
-  --color-blue-300: #8fbfff;
-  --color-blue-400: #4d9cf5;
-  --color-blue-500: #0071e3;
-  --color-blue-600: #0066cc;
-  --color-blue-700: #0058b0;
-  --color-blue-800: #004a94;
-  --color-blue-900: #003a75;
-  --color-blue-950: #002a55;
-  /* 글꼴: 애플 기기는 SF Pro, 그 밖에는 Inter. 한글은 기기 기본 고딕 */
+  /* 토스 파랑 (화면에서 대표 버튼으로 쓰는 blue-600 = TDS blue500 #3182f6) */
+  --color-blue-50: #e8f3ff;
+  --color-blue-100: #e8f3ff;
+  --color-blue-200: #c9e2ff;
+  --color-blue-300: #90c2ff;
+  --color-blue-400: #64a8ff;
+  --color-blue-500: #4593fc;
+  --color-blue-600: #3182f6;
+  --color-blue-700: #2272eb;
+  --color-blue-800: #1b64da;
+  --color-blue-900: #1957c2;
+  --color-blue-950: #194aa6;
+  /* 회색 (zinc 이름을 쓰는 곳도 토스 회색으로) */
+  --color-zinc-50: #f9fafb;
+  --color-zinc-100: #f2f4f6;
+  --color-zinc-200: #e5e8eb;
+  --color-zinc-300: #d1d6db;
+  --color-zinc-400: #b0b8c1;
+  --color-zinc-500: #8b95a1;
+  --color-zinc-600: #6b7684;
+  --color-zinc-700: #4e5968;
+  --color-zinc-800: #333d4b;
+  --color-zinc-900: #191f28;
+  /* 상태색: 빨강(경고·마감) · 주황(해야 할 일) · 초록(완료) · 보라(순번) */
+  --color-red-50: #ffeeee;
+  --color-red-100: #ffd4d6;
+  --color-red-200: #feafb4;
+  --color-red-300: #fb8890;
+  --color-red-400: #f66570;
+  --color-red-500: #f04452;
+  --color-red-600: #f04452;
+  --color-red-700: #e42939;
+  --color-red-800: #d22030;
+  --color-red-900: #bc1b2a;
+  --color-orange-50: #fff3e0;
+  --color-orange-100: #ffe0b0;
+  --color-orange-200: #ffcd80;
+  --color-orange-300: #ffbd51;
+  --color-orange-400: #ffa927;
+  --color-orange-500: #fe9800;
+  --color-orange-600: #fb8800;
+  --color-orange-700: #f57800;
+  --color-orange-800: #ed6700;
+  --color-orange-900: #e45600;
+  --color-green-50: #f0faf6;
+  --color-green-100: #aeefd5;
+  --color-green-200: #76e4b8;
+  --color-green-300: #3fd599;
+  --color-green-400: #15c47e;
+  --color-green-500: #03b26c;
+  --color-green-600: #02a262;
+  --color-green-700: #029359;
+  --color-green-800: #028450;
+  --color-green-900: #027648;
+  --color-violet-50: #f9f0fc;
+  --color-violet-100: #f9f0fc;
+  --color-violet-200: #edccf8;
+  --color-violet-300: #da9bef;
+  --color-violet-400: #c770e4;
+  --color-violet-500: #b44bd7;
+  --color-violet-600: #a234c7;
+  --color-violet-700: #9128b4;
+  --color-violet-800: #8222a2;
+  --color-violet-900: #73228e;
+  /* 글꼴: 토스 기기 글꼴(Toss Product Sans)이 있으면 그것, 아니면 기기 기본 고딕 */
   --font-sans:
-    -apple-system, BlinkMacSystemFont, "SF Pro Text", var(--font-inter), "Apple SD Gothic Neo", "Noto Sans KR",
+    "Toss Product Sans", -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", Pretendard, var(--font-noto),
     "Malgun Gothic", sans-serif;
-  /* 제목·로고 글자 전용: 노토 산스 KR 굵게 (본문 글꼴과 따로) */
-  --font-display: var(--font-noto), "Apple SD Gothic Neo", "Malgun Gothic", sans-serif;
-  /* 본문은 16px 이 아니라 17px (애플의 읽는 속도) */
+  /* 제목 글꼴도 본문과 같은 글꼴 (토스는 한 가지 글꼴을 굵기로만 구분) */
+  --font-display: var(--font-sans);
+  /* 가장 굵은 글자(font-black)도 토스 기준 700 */
+  --font-weight-black: 700;
+  /* 본문 17px · 줄 간격 25.5px (TDS t5) */
   --text-base: 1.0625rem;
-  --text-base--line-height: 1.47;
+  --text-base--line-height: 1.5;
 }
 
-/* 휴대폰이 다크 모드일 때: 검정 바탕 + 어두운 카드, 링크는 밝은 파랑(#2997ff) */
+/* 휴대폰이 다크 모드일 때 (TDS 어두운 색) */
 @media (prefers-color-scheme: dark) {
   :root {
-    --background: #000000;
+    --background: #101013;
     --foreground: #ffffff;
-    --card: #1c1c1e;
-    --tile: #2a2a2c;
-    --hairline: #38383a;
-    --muted: #98989d;
-    --link: #2997ff;
-    --input: #1c1c1e;
+    --card: #202027;
+    --tile: #2c2c35;
+    --hairline: #3c3c47;
+    --muted: #9e9ea4;
+    --link: #3485fa;
+    --input: #2c2c35;
   }
 }
 
@@ -70,11 +126,16 @@ body {
   background: var(--background);
   color: var(--foreground);
   font-family: var(--font-sans);
-  letter-spacing: -0.01em;
   word-break: keep-all; /* 한국어 단어가 중간에 끊기지 않게 */
 }
 
-/* 모든 버튼·링크를 누르는 순간 살짝 작아지는 효과 (애플 공통 동작) */
+/* 버튼·입력칸 모서리: 알약 모양 대신 토스 버튼처럼 둥근 사각형 (높이 48px 기준 14px)
+   글자 알약(span 배지)은 그대로 둡니다. */
+:is(button, a, input, select, textarea).rounded-full {
+  border-radius: 14px;
+}
+
+/* 모든 버튼·링크를 누르는 순간 살짝 작아지는 효과 */
 button:not(:disabled):active,
 a[data-press]:active {
   transform: scale(0.97);
@@ -86,6 +147,6 @@ a[data-press] {
 
 /* 키보드로 이동할 때 보이는 파란 테두리 */
 :focus-visible {
-  outline: 2px solid #0071e3;
+  outline: 2px solid #3182f6;
   outline-offset: 2px;
 }
